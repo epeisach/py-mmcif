@@ -198,9 +198,7 @@ jobs:
 
           # Build newer python wheels
           - script: |
-              set -e
-              python -m pip list
-              pip install --upgrade cibuildwheel==4.4.0
+              python -m pip install --upgrade cibuildwheel==4.4.0
               pip list
               rm -rf "$(System.DefaultWorkingDirectory)/build"
               cibuildwheel --output-dir "$(System.DefaultWorkingDirectory)/dist" .
