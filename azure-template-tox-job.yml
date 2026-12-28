@@ -196,10 +196,9 @@ jobs:
             displayName: "Build binary wheels"
             condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
-          # Build newer python wheels
+          # Build newer python wheels -- MacOS pip by itself does not work for some reason
           - script: |
               python -m pip install --upgrade cibuildwheel==4.4.0
-              pip list
               rm -rf "$(System.DefaultWorkingDirectory)/build"
               cibuildwheel --output-dir "$(System.DefaultWorkingDirectory)/dist" .
             env: 
